@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-ink: #0B0B0D;
+  --color-card: #141418;
+  --color-card2: #1A1A20;
+  --color-line: #24242B;
+  --color-fg: #FAFAFA;
+  --color-mute: #9A9AA6;
+  --color-gold: #C9A65C;
+  --color-gold-hi: #D8B872;
+}
+
+html, body, #root { background: #0B0B0D; color: #FAFAFA; min-height: 100%; }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "cv11", "ss01"; }
+button { cursor: pointer; }
+::selection { background: rgba(201,166,92,.35); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.app-bg {
+  background:
+    radial-gradient(900px 480px at 50% -220px, rgba(201,166,92,.09), transparent 70%),
+    radial-gradient(600px 400px at 100% 100%, rgba(255,255,255,.025), transparent 70%),
+    #0B0B0D;
+}
+.hero-pattern {
+  background:
+    radial-gradient(120% 75% at 50% -12%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 62%),
+    repeating-linear-gradient(135deg, rgba(255,255,255,.028) 0 1px, transparent 1px 13px);
+}
+.gold-hairline { background: linear-gradient(90deg, transparent, rgba(201,166,92,.55), transparent); }
+
+@keyframes sheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.animate-sheet { animation: sheet .3s cubic-bezier(.2,.8,.2,1); }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.animate-fade { animation: fadein .2s ease-out; }
+@keyframes toastin { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.animate-toast { animation: toastin .24s ease-out; }
+@keyframes bump { 0% { color: #D8B872; transform: scale(1.12); } 100% { transform: scale(1); } }
+.animate-bump { display: inline-block; animation: bump .7s ease-out; transform-origin: left center; }
+@keyframes rowflash { 0% { background: rgba(201,166,92,.16); } 100% { background: transparent; } }
+.animate-rowflash { animation: rowflash 1.2s ease-out; }
+@keyframes ping2 { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.4); opacity: 0; } }
+.animate-ping2 { animation: ping2 1.6s cubic-bezier(0,0,.2,1) infinite; }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 1px var(--accent), 0 0 18px -6px var(--accent); } 50% { box-shadow: 0 0 0 1px var(--accent), 0 0 28px -4px var(--accent); } }
+.spot-glow { animation: glow 2.6s ease-in-out infinite; }
