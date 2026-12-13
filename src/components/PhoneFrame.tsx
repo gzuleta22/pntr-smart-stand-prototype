@@ -11,11 +11,11 @@ export function PhoneFrame({ children, url = BIZ.slug, framedOnMobile = false }:
         className={cn(
           'relative mx-auto overflow-hidden',
           framedOnMobile
-            ? 'h-[700px] w-[352px] rounded-[52px] border border-[#2c2c34] bg-[#050506] p-[10px] shadow-[0_40px_120px_-30px_rgba(0,0,0,.95),0_0_0_1px_rgba(201,166,92,.14)]'
-            : 'h-[calc(100dvh-210px)] min-h-[600px] w-full bg-ink sm:h-[700px] sm:w-[352px] sm:rounded-[52px] sm:border sm:border-[#2c2c34] sm:bg-[#050506] sm:p-[10px] sm:shadow-[0_40px_120px_-30px_rgba(0,0,0,.95),0_0_0_1px_rgba(201,166,92,.14)]',
+            ? 'h-[700px] w-[352px] rounded-[52px] border border-[rgba(255,255,255,0.28)] bg-[#050506] p-[10px]'
+            : 'h-[calc(100dvh-210px)] min-h-[600px] w-full bg-ink sm:h-[700px] sm:w-[352px] sm:rounded-[52px] sm:border sm:border-[rgba(255,255,255,0.28)] sm:bg-[#050506] sm:p-[10px]',
         )}
       >
-        <div className={cn('relative flex h-full flex-col overflow-hidden bg-ink', sm + 'rounded-[42px]')}>
+        <div className={cn('client-theme relative flex h-full flex-col overflow-hidden bg-ink', sm + 'rounded-[42px]')}>
           <div className={cn('relative hidden h-11 shrink-0 items-center justify-between px-7 pt-1 text-[12.5px] font-semibold text-fg', sm + 'flex')}>
             <span>9:41</span>
             <div className="absolute left-1/2 top-2.5 h-[27px] w-[98px] -translate-x-1/2 rounded-full bg-black ring-1 ring-white/5" />
@@ -37,7 +37,6 @@ export function PhoneFrame({ children, url = BIZ.slug, framedOnMobile = false }:
           </div>
         </div>
       </div>
-      <div className={cn('pointer-events-none absolute -bottom-4 left-1/2 hidden h-px w-56 -translate-x-1/2 gold-hairline', sm + 'block')} />
     </div>
   )
 }

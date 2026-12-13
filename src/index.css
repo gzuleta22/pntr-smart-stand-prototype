@@ -1,31 +1,67 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --color-ink: #0B0B0D;
-  --color-card: #141418;
-  --color-card2: #1A1A20;
-  --color-line: #24242B;
-  --color-fg: #FAFAFA;
-  --color-mute: #9A9AA6;
-  --color-gold: #C9A65C;
-  --color-gold-hi: #D8B872;
+  --font-display: "Orbitron", "Inter Variable", ui-sans-serif, sans-serif;
+  --color-ink: var(--c-ink);
+  --color-card: var(--c-card);
+  --color-card2: var(--c-card2);
+  --color-line: var(--c-line);
+  --color-fg: var(--c-fg);
+  --color-mute: var(--c-mute);
+  --color-gold: var(--c-gold);
+  --color-gold-hi: var(--c-gold-hi);
+  --radius-md: var(--r-md);
+  --radius-lg: var(--r-lg);
+  --radius-xl: var(--r-xl);
+  --radius-2xl: var(--r-2xl);
+  --radius-3xl: var(--r-3xl);
 }
 
-html, body, #root { background: #0B0B0D; color: #FAFAFA; min-height: 100%; }
+/* PNTR Studio chrome: strict monochrome, square geometry */
+:root {
+  --c-ink: #000000; --c-card: #000000; --c-card2: #000000;
+  --c-line: rgba(255,255,255,0.18); --c-fg: #FFFFFF; --c-mute: rgba(255,255,255,0.6);
+  --c-gold: #FFFFFF; --c-gold-hi: #FFFFFF;
+  --r-md: 4px; --r-lg: 4px; --r-xl: 0px; --r-2xl: 0px; --r-3xl: 0px;
+}
+/* Client brand (MIAMI FADE CO.) lives only inside the phone */
+.client-theme {
+  --c-ink: #0B0B0D; --c-card: #141418; --c-card2: #1A1A20;
+  --c-line: #24242B; --c-fg: #FAFAFA; --c-mute: #9A9AA6;
+  --c-gold: #C9A65C; --c-gold-hi: #D8B872;
+  --r-md: 0.375rem; --r-lg: 0.5rem; --r-xl: 0.75rem; --r-2xl: 1rem; --r-3xl: 1.5rem;
+  font-family: var(--font-sans);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.f-head { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
+.t-nav { font-family: var(--font-display); text-transform: uppercase; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; }
+.t-btn { font-family: var(--font-display); text-transform: uppercase; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; }
+.t-ctl { font-family: var(--font-display); text-transform: uppercase; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; }
+.t-eyebrow { font-family: var(--font-display); text-transform: uppercase; font-size: 11px; font-weight: 500; letter-spacing: 0.28em; }
+.t-eyebrow-tight { font-family: var(--font-display); text-transform: uppercase; font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; }
+.f-kpi { font-family: var(--font-display); text-transform: uppercase; font-weight: 600; letter-spacing: 0.04em; }
+
+.btn-mono {
+  border: 1px solid #FFFFFF; background: #000000; color: #FFFFFF; border-radius: 4px;
+  transition: background-color 330ms ease, color 330ms ease, border-color 330ms ease;
+}
+.btn-mono:hover, .btn-mono.is-active, .btn-mono[aria-selected="true"], .btn-mono[aria-current="page"], .btn-mono[aria-pressed="true"] { background: #FFFFFF; color: #000000; }
+.btn-mono:disabled { opacity: .35; }
+.seg-opt { border-radius: 4px; transition: background-color 330ms ease, color 330ms ease; }
+.seg-opt:hover, .seg-opt[aria-pressed="true"] { background: #FFFFFF; color: #000000; }
+
+html, body, #root { background: #000000; color: #FFFFFF; min-height: 100%; }
 body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "cv11", "ss01"; }
 button { cursor: pointer; }
-::selection { background: rgba(201,166,92,.35); }
+::selection { background: #FFFFFF; color: #000000; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }
 
-.app-bg {
-  background:
-    radial-gradient(900px 480px at 50% -220px, rgba(201,166,92,.09), transparent 70%),
-    radial-gradient(600px 400px at 100% 100%, rgba(255,255,255,.025), transparent 70%),
-    #0B0B0D;
-}
+.app-bg { background: #000000; }
 .hero-pattern {
   background:
     radial-gradient(120% 75% at 50% -12%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 62%),
@@ -39,9 +75,9 @@ button { cursor: pointer; }
 .animate-fade { animation: fadein .2s ease-out; }
 @keyframes toastin { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
 .animate-toast { animation: toastin .24s ease-out; }
-@keyframes bump { 0% { color: #D8B872; transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes bump { 0% { opacity: .35; } 100% { opacity: 1; } }
 .animate-bump { display: inline-block; animation: bump .7s ease-out; transform-origin: left center; }
-@keyframes rowflash { 0% { background: rgba(201,166,92,.16); } 100% { background: transparent; } }
+@keyframes rowflash { 0% { background: rgba(255,255,255,.10); } 100% { background: transparent; } }
 .animate-rowflash { animation: rowflash 1.2s ease-out; }
 @keyframes ping2 { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(2.4); opacity: 0; } }
 .animate-ping2 { animation: ping2 1.6s cubic-bezier(0,0,.2,1) infinite; }

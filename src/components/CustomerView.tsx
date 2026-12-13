@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Activity, ArrowRight, MousePointerClick, Nfc, QrCode, Radio, Smartphone, Sun, Sunset, Moon, LayoutDashboard } from 'lucide-react'
+import { Activity, ArrowRight, MousePointerClick, Nfc, QrCode, Radio, Smartphone, LayoutDashboard } from 'lucide-react'
 import { useStore, type Method, type Tod } from '../state'
 import { CustomerHub } from './CustomerHub'
 import { PhoneFrame } from './PhoneFrame'
@@ -11,18 +11,18 @@ export function SimulatorBar() {
   const { sim } = state
   const stands = state.stands.filter((s) => s.status === 'active')
   return (
-    <div className="border-b border-line bg-card/70 px-3 py-2.5 sm:rounded-2xl sm:border" data-testid="simulator">
+    <div className="border-b border-line bg-ink px-3 py-2.5 sm:border" data-testid="simulator">
       <div className="no-scrollbar flex items-center gap-3 overflow-x-auto lg:justify-center">
         <div className="flex shrink-0 items-center gap-2 pr-1">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping2 absolute inline-flex h-full w-full rounded-full bg-gold" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
           </span>
-          <span className="text-[10.5px] font-semibold uppercase tracking-[0.2em] text-mute">Demo Simulator</span>
+          <span className="t-eyebrow text-mute">Simulator</span>
         </div>
         <Divider />
         <Group label="Stand tapped">
-          <Segmented size="sm" value={sim.stand} onChange={(v) => dispatch({ type: 'sim', patch: { stand: v } })} options={stands.map((s) => ({ value: s.id, label: s.name.en }))} />
+          <Segmented size="sm" value={sim.stand} onChange={(v) => dispatch({ type: 'sim', patch: { stand: v } })} options={stands.map((s) => ({ value: s.id, label: s.id === 'front' ? 'Front Counter' : s.name.en }))} />
         </Group>
         <Divider />
         <Group label="Method">
@@ -43,9 +43,9 @@ export function SimulatorBar() {
             value={sim.tod}
             onChange={(v) => dispatch({ type: 'sim', patch: { tod: v } })}
             options={[
-              { value: 'morning', label: <><Sun className="h-3.5 w-3.5" />Morning</> },
-              { value: 'afternoon', label: <><Sunset className="h-3.5 w-3.5" />Afternoon</> },
-              { value: 'evening', label: <><Moon className="h-3.5 w-3.5" />Evening</> },
+              { value: 'morning', label: 'Morning' },
+              { value: 'afternoon', label: 'Afternoon' },
+              { value: 'evening', label: 'Evening' },
             ]}
           />
         </Group>
@@ -57,7 +57,7 @@ export function SimulatorBar() {
             dispatch({ type: 'log', button: 'visit' })
             push('+1 ' + (sim.method === 'nfc' ? 'NFC tap' : 'QR scan') + ' logged for ' + (state.stands.find((s) => s.id === sim.stand)?.name.en ?? ''), 'log')
           }}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-gold/50 bg-gold/10 px-3 py-1.5 text-[12px] font-semibold text-gold-hi transition-colors hover:bg-gold/20"
+          className="btn-mono t-ctl inline-flex shrink-0 items-center gap-1.5 px-3 py-2"
         >
           {sim.method === 'nfc' ? <Radio className="h-3.5 w-3.5" /> : <QrCode className="h-3.5 w-3.5" />}
           Simulate {sim.method === 'nfc' ? 'tap' : 'scan'}
@@ -88,8 +88,8 @@ export function CustomerView({ onOpenOwner }: { onOpenOwner: () => void }) {
       <SimulatorBar />
       <div className="mt-0 flex justify-center gap-10 sm:mt-6">
         <aside className="hidden w-[290px] shrink-0 pt-8 xl:block">
-          <div className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-gold">Customer Hub</div>
-          <h2 className="mt-2 text-[22px] font-semibold leading-tight tracking-tight">What opens after a tap or scan</h2>
+          <div className="t-eyebrow text-mute">Customer Hub</div>
+          <h2 className="f-head mt-3 text-[17px] leading-snug">What opens after a tap or scan</h2>
           <p className="mt-2 text-[13px] leading-relaxed text-mute">No app, no login. The stand on the counter opens this page instantly. Everything inside the phone is clickable.</p>
           <ol className="mt-6 space-y-4">
             {[
@@ -114,7 +114,7 @@ export function CustomerView({ onOpenOwner }: { onOpenOwner: () => void }) {
 
         <aside className="hidden w-[290px] shrink-0 pt-8 xl:block">
           <div className="flex items-center justify-between">
-            <div className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-gold">Live tap log</div>
+            <div className="t-eyebrow text-mute">Live tap log</div>
             <span className="text-[11px] text-mute">{state.session} this session</span>
           </div>
           <div className="mt-3 overflow-hidden rounded-2xl border border-line bg-card">
@@ -135,10 +135,10 @@ export function CustomerView({ onOpenOwner }: { onOpenOwner: () => void }) {
               </ul>
             )}
           </div>
-          <button type="button" onClick={onOpenOwner} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-line bg-card px-4 py-2.5 text-[13px] font-medium text-fg transition-colors hover:border-gold/60">
-            <LayoutDashboard className="h-4 w-4 text-gold" />
-            See it in the Owner Dashboard
-            <ArrowRight className="h-4 w-4 text-mute" />
+          <button type="button" onClick={onOpenOwner} className="btn-mono t-btn mt-4 inline-flex w-full items-center justify-center gap-2 px-4 py-3">
+            <LayoutDashboard className="h-4 w-4" />
+            Owner Dashboard
+            <ArrowRight className="h-4 w-4" />
           </button>
         </aside>
       </div>

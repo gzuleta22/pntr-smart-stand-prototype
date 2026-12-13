@@ -23,7 +23,7 @@ export async function copyText(text: string): Promise<boolean> {
   }
 }
 
-export function Toggle({ checked, onChange, label, color = '#C9A65C' }: { checked: boolean; onChange: (v: boolean) => void; label?: string; color?: string }) {
+export function Toggle({ checked, onChange, label, color = '#FFFFFF' }: { checked: boolean; onChange: (v: boolean) => void; label?: string; color?: string }) {
   return (
     <button
       type="button"
@@ -31,10 +31,10 @@ export function Toggle({ checked, onChange, label, color = '#C9A65C' }: { checke
       aria-checked={checked}
       aria-label={label}
       onClick={() => onChange(!checked)}
-      className={cn('relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border transition-colors duration-200', checked ? 'border-transparent' : 'border-line bg-[#1d1d23]')}
+      className={cn('relative inline-flex h-6 w-11 shrink-0 items-center rounded-[4px] border transition-colors duration-200', checked ? 'border-transparent' : 'border-line bg-[#1d1d23]')}
       style={checked ? { background: color } : undefined}
     >
-      <span className={cn('inline-block h-[18px] w-[18px] rounded-full shadow transition-transform duration-200', checked ? 'translate-x-[22px] bg-ink' : 'translate-x-[3px] bg-mute')} />
+      <span className={cn('inline-block h-[18px] w-[18px] rounded-[2px] transition-transform duration-200', checked ? 'translate-x-[22px] bg-ink' : 'translate-x-[3px] bg-mute')} />
     </button>
   )
 }
@@ -45,10 +45,10 @@ export function CopyButton({ text, label, copiedLabel = 'Copied!', className, va
   const timer = useRef<number | undefined>(undefined)
   useEffect(() => () => window.clearTimeout(timer.current), [])
   const v: Record<CopyVariant, string> = {
-    gold: 'bg-gold text-ink hover:bg-gold-hi',
+    gold: 'btn-mono t-btn',
     accent: 'bg-[var(--accent)] text-ink hover:brightness-110',
-    ghost: 'border border-line bg-white/[0.02] text-fg hover:border-gold/60 hover:text-gold-hi',
-    subtle: 'bg-white/[0.06] text-fg hover:bg-white/[0.1]',
+    ghost: 'btn-mono t-btn',
+    subtle: 'btn-mono t-btn',
   }
   return (
     <button
@@ -61,7 +61,7 @@ export function CopyButton({ text, label, copiedLabel = 'Copied!', className, va
         window.clearTimeout(timer.current)
         timer.current = window.setTimeout(() => setCopied(false), 1700)
       }}
-      className={cn('inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all active:scale-[.98]', small ? 'px-3 py-1.5 text-[12px]' : 'px-4 py-2.5 text-[13.5px]', v[variant], copied && variant !== 'gold' && variant !== 'accent' && '!border-emerald-500/50 !text-emerald-300', className)}
+      className={cn('inline-flex items-center justify-center gap-2', variant === 'accent' ? 'rounded-xl font-semibold transition-all active:scale-[.98] ' + (small ? 'px-3 py-1.5 text-[12px]' : 'px-4 py-2.5 text-[13.5px]') : small ? 'px-3 py-1.5 !text-[10.5px]' : 'px-4 py-2.5', v[variant], copied && variant !== 'accent' && 'is-active', className)}
     >
       {copied ? <Check className={small ? 'h-3.5 w-3.5' : 'h-4 w-4'} /> : <Copy className={small ? 'h-3.5 w-3.5' : 'h-4 w-4'} />}
       {copied ? copiedLabel : label}
@@ -116,9 +116,9 @@ export function Segmented<V extends string>({ value, options, onChange, size = '
           aria-pressed={o.value === value}
           onClick={() => onChange(o.value)}
           className={cn(
-            'inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg font-medium transition-all',
-            size === 'sm' ? 'px-2.5 py-1 text-[12px]' : 'px-3 py-1.5 text-[13px]',
-            o.value === value ? 'bg-fg text-ink shadow-sm' : 'text-mute hover:text-fg',
+            'seg-opt inline-flex items-center gap-1.5 whitespace-nowrap',
+            size === 'sm' ? 't-ctl px-2.5 py-1.5' : 't-btn px-3 py-1.5',
+            o.value === value ? '' : 'text-mute',
           )}
         >
           {o.label}
@@ -134,7 +134,7 @@ export function Card({ children, className, title, icon, right, subtitle }: { ch
       {title && (
         <div className="mb-4 flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="flex items-center gap-2 text-[14px] font-semibold tracking-tight text-fg">
+            <h3 className="f-head flex items-center gap-2 text-[13px] text-fg">
               {icon && <span className="text-gold">{icon}</span>}
               {title}
             </h3>
@@ -156,7 +156,7 @@ export function Field({ label, value, onChange, placeholder, className, mono = f
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className={cn('w-full rounded-lg border border-line bg-ink px-3 py-2 text-[13px] text-fg outline-none transition-colors placeholder:text-[#55555f] focus:border-gold/70', mono && 'font-mono text-[12px]')}
+        className={cn('w-full rounded-lg border border-line bg-ink px-3 py-2 text-[13px] text-fg outline-none transition-colors placeholder:text-[#55555f] focus:border-fg', mono && 'font-mono text-[12px]')}
       />
     </label>
   )
@@ -165,11 +165,11 @@ export function Field({ label, value, onChange, placeholder, className, mono = f
 export function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode }) {
   if (!open) return null
   return (
-    <div className="animate-fade fixed inset-0 z-[90] flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center sm:p-6" onClick={onClose}>
-      <div className="animate-toast w-full max-w-md rounded-t-3xl border border-line bg-card p-6 shadow-2xl sm:rounded-3xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
+    <div className="animate-fade fixed inset-0 z-[90] flex items-end justify-center bg-black/80 sm:items-center sm:p-6" onClick={onClose}>
+      <div className="animate-toast w-full max-w-md rounded-t-3xl border border-fg bg-ink p-6 sm:rounded-3xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
         <div className="mb-5 flex items-center justify-between">
-          <h3 className="text-[17px] font-semibold tracking-tight">{title}</h3>
-          <button type="button" aria-label="Close" onClick={onClose} className="rounded-full border border-line p-1.5 text-mute hover:text-fg">
+          <h3 className="f-head text-[14px]">{title}</h3>
+          <button type="button" aria-label="Close" onClick={onClose} className="btn-mono p-1.5">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -195,14 +195,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="pointer-events-none fixed bottom-5 left-1/2 z-[100] flex w-[min(92vw,520px)] -translate-x-1/2 flex-col items-center gap-2">
         {toasts.map((t) => (
-          <div key={t.id} role="status" className="animate-toast flex items-center gap-2.5 rounded-full border border-line bg-[#141418]/95 px-4 py-2.5 text-[13px] text-fg shadow-[0_20px_50px_-15px_rgba(0,0,0,.9)] backdrop-blur">
+          <div key={t.id} role="status" className="animate-toast flex items-center gap-2.5 rounded-[4px] border border-fg bg-ink px-4 py-2.5 text-[13px] text-fg">
             {t.kind === 'log' && (
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping2 absolute inline-flex h-full w-full rounded-full bg-gold" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-gold" />
               </span>
             )}
-            {t.kind === 'ok' && <Check className="h-4 w-4 text-emerald-400" />}
+            {t.kind === 'ok' && <Check className="h-4 w-4 text-fg" />}
             <span>{t.msg}</span>
           </div>
         ))}
@@ -230,24 +230,4 @@ export function ago(ms: number) {
   const h = Math.round(m / 60)
   if (h < 24) return h + 'h ago'
   return Math.round(h / 24) + 'd ago'
-}
-
-export function BrandMark() {
-  return (
-    <div className="flex items-center gap-2.5">
-      <svg viewBox="0 0 32 32" className="h-8 w-8 shrink-0" fill="none" aria-hidden="true">
-        <rect x="1.5" y="1.5" width="29" height="29" rx="7" stroke="#34343d" />
-        <path d="M11 23V9h7a4.5 4.5 0 0 1 0 9h-7" stroke="#FAFAFA" strokeWidth="1.3" />
-        <path d="M7 26.5h18" stroke="#C9A65C" strokeWidth="1.1" />
-        <circle cx="25" cy="7" r="1.1" fill="#C9A65C" />
-      </svg>
-      <div className="hidden leading-none sm:block">
-        <div className="text-[12.5px] font-light tracking-[0.42em] text-fg">
-          PNTR<span className="text-mute"> STUDIO</span>
-        </div>
-        <div className="mt-1.5 h-px w-full bg-linear-to-r from-gold/80 via-gold/30 to-transparent" />
-        <div className="mt-1.5 text-[9px] font-medium uppercase tracking-[0.34em] text-mute">Smart Stand · SaaS</div>
-      </div>
-    </div>
-  )
 }

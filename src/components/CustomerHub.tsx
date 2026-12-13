@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { CalendarCheck, Check, ChevronRight, CreditCard, Lock, MapPin, MessageSquare, Moon, Scissors, Send, ShieldCheck, Sun, Sunset, UserPlus, Wifi, X } from 'lucide-react'
+import logo from '../assets/pntrLogo'
+import { Star, CalendarCheck, Check, ChevronRight, CreditCard, Lock, MapPin, MessageSquare, Moon, Scissors, Send, ShieldCheck, Sun, Sunset, UserPlus, Wifi, X } from 'lucide-react'
 import { useStore, type ButtonId, type Tod } from '../state'
 import { T } from '../i18n'
 import { BIZ, downloadVcard } from '../data'
@@ -13,7 +14,7 @@ const ICONS: Record<ButtonId, (p: { className?: string }) => ReactNode> = {
   instagram: (p) => <InstagramIcon {...p} />,
   contact: (p) => <UserPlus {...p} />,
 }
-export const ButtonIcon = ({ id, className }: { id: ButtonId; className?: string }) => <>{ICONS[id]({ className })}</>
+export const ButtonIcon = ({ id, className, mono = false }: { id: ButtonId; className?: string; mono?: boolean }) => <>{mono && id === 'review' ? <Star className={className} /> : ICONS[id]({ className })}</>
 
 const TOD_ICON: Record<Tod, (p: { className?: string }) => ReactNode> = {
   morning: (p) => <Sun {...p} />,
@@ -221,7 +222,8 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
           <div className="mx-auto mb-3 h-px w-24 gold-hairline" />
           <div className="text-[10.5px] text-mute/80">{t.hours}</div>
           <div className="mt-1.5 text-[10.5px] tracking-wide text-mute">
-            {t.powered} <span className="font-medium tracking-[0.2em] text-fg/80">PNTR STUDIO</span>
+            <span className="align-middle">{t.powered}</span>
+            <img src={logo} alt="PNTR Studio" className="ml-0.5 inline-block h-[24px] w-auto align-middle" draggable={false} />
           </div>
         </footer>
       </div>
