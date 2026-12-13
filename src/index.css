@@ -36,6 +36,7 @@
   letter-spacing: normal;
 }
 
+@layer components {
 .f-head { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
 .t-nav { font-family: var(--font-display); text-transform: uppercase; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; }
 .t-btn { font-family: var(--font-display); text-transform: uppercase; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; }
@@ -52,6 +53,7 @@
 .btn-mono:disabled { opacity: .35; }
 .seg-opt { border-radius: 4px; transition: background-color 330ms ease, color 330ms ease; }
 .seg-opt:hover, .seg-opt[aria-pressed="true"] { background: #FFFFFF; color: #000000; }
+}
 
 html, body, #root { background: #000000; color: #FFFFFF; min-height: 100%; }
 body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; font-feature-settings: "cv11", "ss01"; }

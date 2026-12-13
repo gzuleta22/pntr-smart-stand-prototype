@@ -37,9 +37,9 @@ function Shell() {
     <div className="app-bg min-h-screen">
       <header className="sticky top-0 z-40 border-b border-line bg-ink">
         <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-2 px-3 sm:gap-3 sm:px-6">
-          <img src={logo} alt="PNTR Studio" width={128} height={39} className="block h-auto w-[104px] shrink-0 select-none sm:w-[128px]" draggable={false} />
+          <img src={logo} alt="PNTR Studio" width={128} height={39} className="block h-auto w-[72px] shrink-0 select-none sm:w-[128px]" draggable={false} />
           <div className="flex flex-1 justify-center">
-            <div className="flex gap-2" role="tablist" aria-label="View">
+            <div className="flex gap-1.5 sm:gap-2" role="tablist" aria-label="View">
               {([
                 { id: 'customer' as const, label: 'Customer Hub View', short: 'Customer', icon: <Smartphone className="h-4 w-4" /> },
                 { id: 'owner' as const, label: 'Owner Dashboard View', short: 'Owner', icon: <LayoutDashboard className="h-4 w-4" /> },
@@ -51,9 +51,9 @@ function Shell() {
                   data-view={v.id}
                   aria-selected={route.view === v.id}
                   onClick={() => go(v.id)}
-                  className={cn('btn-mono t-nav inline-flex items-center gap-2 whitespace-nowrap px-3 py-2 sm:px-4', route.view === v.id && 'is-active')}
+                  className={cn('btn-mono t-nav inline-flex items-center gap-2 whitespace-nowrap px-2 py-2 max-sm:text-[11px] max-sm:tracking-[0.04em] sm:px-4', route.view === v.id && 'is-active')}
                 >
-                  {v.icon}
+                  <span className="hidden sm:inline-flex">{v.icon}</span>
                   <span className="md:hidden">{v.short}</span>
                   <span className="hidden md:inline">{v.label}</span>
                 </button>
@@ -61,7 +61,7 @@ function Shell() {
             </div>
           </div>
           <div className="flex items-center gap-2" data-testid="live-pill" title="Shared live state across both views">
-            <div className="t-ctl flex items-center gap-2 rounded-[4px] border border-line px-2.5 py-2 sm:px-3">
+            <div className="t-ctl flex items-center gap-1.5 rounded-[4px] border border-line px-2 py-2 sm:gap-2 sm:px-3">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping2 absolute inline-flex h-full w-full rounded-full bg-fg" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-fg" />
