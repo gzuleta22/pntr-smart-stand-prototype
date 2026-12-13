@@ -16,6 +16,8 @@ const TABS: { id: OwnerTab; label: string; short: string; icon: ReactNode }[] = 
   { id: 'reviews', label: 'Reviews & Alerts', short: 'Reviews', icon: <Star className="h-4 w-4" /> },
   { id: 'stands', label: 'Stands, Domain & Billing', short: 'Stands', icon: <Store className="h-4 w-4" /> },
 ]
+const RANK = ['#D4AF37', '#38BDF8', '#A78BFA']
+const BTN_COLOR: Record<ButtonId, string> = { review: '#D4AF37', pay: '#34D399', wifi: '#38BDF8', book: '#A78BFA', instagram: '#F472B6', contact: '#94A3B8' }
 const TOD_LABEL: Record<Tod, string> = { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening' }
 const TOD_ICON: Record<Tod, ReactNode> = { morning: <Sun className="h-3.5 w-3.5" />, afternoon: <Sunset className="h-3.5 w-3.5" />, evening: <Moon className="h-3.5 w-3.5" /> }
 const TOD_HOURS: Record<Tod, string> = { morning: '6 AM – 12 PM', afternoon: '12 – 5 PM', evening: '5 PM – close' }
@@ -64,12 +66,12 @@ export function OwnerDashboard({ tab, setTab }: { tab: OwnerTab; setTab: (t: Own
 }
 
 /* ---------------- Overview ---------------- */
-function Kpi({ icon, label, value, sub, bumpKey, highlight }: { icon: ReactNode; label: string; value: ReactNode; sub: ReactNode; bumpKey?: string | number; highlight?: boolean }) {
+function Kpi({ icon, label, value, sub, bumpKey, highlight, color = '#FFFFFF' }: { icon: ReactNode; label: string; value: ReactNode; sub: ReactNode; bumpKey?: string | number; highlight?: boolean; color?: string }) {
   return (
-    <div className={cn('relative overflow-hidden rounded-2xl border bg-card p-4 sm:p-5', highlight ? 'border-fg' : 'border-line')}>
+    <div className={cn('relative overflow-hidden rounded-2xl border bg-card p-4 sm:p-5', highlight ? 'border-[#38BDF8]' : 'border-line')} style={{ borderTop: '2px solid ' + color }}>
       <div className="t-eyebrow-tight flex items-start justify-between gap-2 text-mute">
         {label}
-        <span className="text-gold">{icon}</span>
+        <span style={{ color }}>{icon}</span>
       </div>
       <div className="f-kpi mt-3 truncate text-[24px] sm:text-[28px]">
         <span key={bumpKey} className="animate-bump">{value}</span>
@@ -100,10 +102,10 @@ function Overview() {
   return (
     <div className="space-y-4" data-testid="overview">
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <Kpi icon={<Activity className="h-4 w-4" />} label="Taps / Scans (30d)" value={total.toLocaleString()} bumpKey={total} highlight sub={state.session > 0 ? <span className="text-gold-hi">+{state.session} live this session</span> : <span><TrendingUp className="mr-1 inline h-3 w-3 text-fg" />+18% vs prior 30 days</span>} />
-        <Kpi icon={<Star className="h-4 w-4" />} label="Google Rating" value={<span>4.9 ★</span>} sub={(312 + state.newReviews - 23).toLocaleString() + ' total reviews'} />
-        <Kpi icon={<Sparkles className="h-4 w-4" />} label="New Reviews This Month" value={state.newReviews} bumpKey={state.newReviews} sub={<span><TrendingUp className="mr-1 inline h-3 w-3 text-fg" />vs 6 / month before stands</span>} />
-        <Kpi icon={<Trophy className="h-4 w-4" />} label="Top Button" value={<span className="block whitespace-normal text-[13px] leading-snug sm:text-[14px]">{label(top)}</span>} bumpKey={top + state.buttons[top]} sub={state.buttons[top].toLocaleString() + ' clicks · ' + Math.round((state.buttons[top] / (clicks || 1)) * 100) + '% of all'} />
+        <Kpi color="#38BDF8" icon={<Activity className="h-4 w-4" />} label="Taps / Scans (30d)" value={total.toLocaleString()} bumpKey={total} highlight sub={state.session > 0 ? <span className="text-[#34D399]">+{state.session} live this session</span> : <span><TrendingUp className="mr-1 inline h-3 w-3 text-[#34D399]" />+18% vs prior 30 days</span>} />
+        <Kpi color="#EAB308" icon={<Star className="h-4 w-4" />} label="Google Rating" value={<span>4.9 <span className="text-[#EAB308]">★</span></span>} sub={(312 + state.newReviews - 23).toLocaleString() + ' total reviews'} />
+        <Kpi color="#D4AF37" icon={<Sparkles className="h-4 w-4" />} label="New Reviews This Month" value={state.newReviews} bumpKey={state.newReviews} sub={<span><TrendingUp className="mr-1 inline h-3 w-3 text-[#34D399]" />vs 6 / month before stands</span>} />
+        <Kpi color="#A78BFA" icon={<Trophy className="h-4 w-4" />} label="Top Button" value={<span className="block whitespace-normal text-[13px] leading-snug sm:text-[14px]">{label(top)}</span>} bumpKey={top + state.buttons[top]} sub={state.buttons[top].toLocaleString() + ' clicks · ' + Math.round((state.buttons[top] / (clicks || 1)) * 100) + '% of all'} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -112,8 +114,8 @@ function Overview() {
             <div className="relative h-[132px] w-[132px] shrink-0">
               <svg viewBox="0 0 132 132" className="h-full w-full -rotate-90" aria-label={'NFC ' + nfcPct + '% / QR ' + qrPct + '%'}>
                 <circle cx="66" cy="66" r={r} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="13" />
-                <circle cx="66" cy="66" r={r} fill="none" stroke="#FFFFFF" strokeWidth="13" strokeDasharray={c * (nfc / mt) + ' ' + c} style={{ transition: 'stroke-dasharray .6s ease' }} />
-                <circle cx="66" cy="66" r={r} fill="none" stroke="#FFFFFF" strokeOpacity=".38" strokeWidth="13" strokeDasharray={c * (qr / mt) + ' ' + c} strokeDashoffset={-c * (nfc / mt)} style={{ transition: 'all .6s ease' }} />
+                <circle cx="66" cy="66" r={r} fill="none" stroke="#38BDF8" strokeWidth="13" strokeDasharray={c * (nfc / mt) + ' ' + c} style={{ transition: 'stroke-dasharray .6s ease' }} />
+                <circle cx="66" cy="66" r={r} fill="none" stroke="#D4AF37" strokeWidth="13" strokeDasharray={c * (qr / mt) + ' ' + c} strokeDashoffset={-c * (nfc / mt)} style={{ transition: 'all .6s ease' }} />
               </svg>
               <div className="absolute inset-0 grid place-items-center text-center">
                 <div>
@@ -124,8 +126,8 @@ function Overview() {
             </div>
             <div className="min-w-0 flex-1 space-y-3">
               {[
-                { k: 'NFC Tap', v: nfc, p: nfcPct, color: '#FFFFFF', icon: <Nfc className="h-3.5 w-3.5" /> },
-                { k: 'QR Scan', v: qr, p: qrPct, color: 'rgba(255,255,255,0.38)', icon: <QrCode className="h-3.5 w-3.5" /> },
+                { k: 'NFC Tap', v: nfc, p: nfcPct, color: '#38BDF8', icon: <Nfc className="h-3.5 w-3.5" /> },
+                { k: 'QR Scan', v: qr, p: qrPct, color: '#D4AF37', icon: <QrCode className="h-3.5 w-3.5" /> },
               ].map((x) => (
                 <div key={x.k}>
                   <div className="flex items-center justify-between text-[12.5px]">
@@ -147,7 +149,7 @@ function Overview() {
             {ranked.map((s, i) => (
               <div key={s.id + '-' + s.taps} className={cn('rounded-xl border border-line bg-ink/50 px-3 py-2.5', s.id === lastStand && 'animate-rowflash')}>
                 <div className="flex items-center gap-3">
-                  <span className={cn('f-kpi grid h-7 w-7 shrink-0 place-items-center rounded-[4px] text-[12px]', i === 0 ? 'bg-fg text-ink' : 'border border-line text-mute')}>{i + 1}</span>
+                  <span className={cn('f-kpi grid h-7 w-7 shrink-0 place-items-center rounded-[4px] text-[12px]', 'text-ink')} style={{ background: RANK[i] ?? '#9CA3AF' }}>{i + 1}</span>
                   <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line bg-card text-[11px] font-semibold">{s.id === 'front' ? <Store className="h-3.5 w-3.5" /> : s.staff.slice(0, 2).toUpperCase()}</span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
@@ -156,9 +158,9 @@ function Overview() {
                     </div>
                     <div className="mt-1.5 flex items-center gap-3">
                       <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[rgba(255,255,255,0.12)]">
-                        <div className="h-full rounded-full transition-all duration-500" style={{ width: (s.taps / max) * 100 + '%', background: i === 0 ? '#FFFFFF' : 'rgba(255,255,255,0.45)' }} />
+                        <div className="h-full rounded-full transition-all duration-500" style={{ width: (s.taps / max) * 100 + '%', background: RANK[i] ?? '#9CA3AF' }} />
                       </div>
-                      <span className="shrink-0 text-[11px] text-mute"><Star className="mr-0.5 inline h-3 w-3 text-gold" />{s.reviews} review clicks</span>
+                      <span className="shrink-0 text-[11px] text-mute"><Star className="mr-0.5 inline h-3 w-3 fill-[#D4AF37] text-[#D4AF37]" />{s.reviews} review clicks</span>
                     </div>
                   </div>
                 </div>
@@ -173,14 +175,14 @@ function Overview() {
           <div className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
             {[...BUTTON_IDS].sort((a, b) => state.buttons[b] - state.buttons[a]).map((id) => (
               <div key={id} className="flex items-center gap-3">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line bg-ink text-gold"><ButtonIcon mono id={id} className="h-4 w-4" /></span>
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line bg-ink" style={{ color: BTN_COLOR[id] }}><ButtonIcon mono id={id} className="h-4 w-4" /></span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between text-[12.5px]">
                     <span className="truncate">{label(id)}</span>
                     <span className="font-semibold"><span key={state.buttons[id]} className="animate-bump">{state.buttons[id]}</span></span>
                   </div>
                   <div className="mt-1 h-1 overflow-hidden rounded-full bg-[rgba(255,255,255,0.12)]">
-                    <div className="h-full rounded-full bg-fg/70 transition-all duration-500" style={{ width: (state.buttons[id] / maxBtn) * 100 + '%' }} />
+                    <div className="h-full rounded-full transition-all duration-500" style={{ width: (state.buttons[id] / maxBtn) * 100 + '%', background: BTN_COLOR[id] }} />
                   </div>
                 </div>
               </div>
@@ -194,7 +196,7 @@ function Overview() {
             <ul className="space-y-2">
               {state.events.slice(0, 5).map((e, k) => (
                 <li key={e.id} className={cn('flex items-center gap-2.5 rounded-lg px-1 py-1 text-[12px]', k === 0 && 'animate-rowflash')}>
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-ink text-gold">{e.method === 'nfc' ? <Nfc className="h-3.5 w-3.5" /> : <QrCode className="h-3.5 w-3.5" />}</span>
+                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-ink" style={{ color: e.method === 'nfc' ? '#38BDF8' : '#D4AF37' }}>{e.method === 'nfc' ? <Nfc className="h-3.5 w-3.5" /> : <QrCode className="h-3.5 w-3.5" />}</span>
                   <span className="min-w-0 flex-1 truncate"><span className="font-medium">{e.button === 'visit' ? 'Page opened' : label(e.button)}</span> <span className="text-mute">· {state.stands.find((s) => s.id === e.stand)?.name.en}</span></span>
                   <span className="shrink-0 text-[10.5px] text-mute">{ago(now - e.at)}</span>
                 </li>
@@ -306,7 +308,7 @@ function MyPage() {
       <div className="lg:sticky lg:top-[136px] lg:self-start">
         <div className="mb-3 flex items-center justify-between">
           <div className="t-eyebrow flex items-center gap-2 text-mute">
-            <span className="relative flex h-2 w-2"><span className="animate-ping2 absolute inline-flex h-full w-full rounded-full bg-fg" /><span className="relative inline-flex h-2 w-2 rounded-full bg-fg" /></span>
+            <span className="relative flex h-2 w-2"><span className="animate-ping2 absolute inline-flex h-full w-full rounded-full bg-[#34D399]" /><span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" /></span>
             Live Preview
           </div>
           <span className="text-[11px] text-mute">{TOD_LABEL[sim.tod]} · {sim.lang.toUpperCase()}</span>
@@ -337,7 +339,7 @@ function Reviews() {
   const value = state.newReviews * 120
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]" data-testid="reviews">
-      <Card title="Recent Google Reviews" icon={<Star className="h-4 w-4" />} subtitle="Suggested replies drafted in the reviewer’s language" right={<span className="flex items-center gap-1.5 rounded-[4px] border border-line px-2 py-1 text-[12px]"><span className="font-semibold">4.9</span><Stars color="#FFFFFF" className="h-3 w-3" /></span>}>
+      <Card title="Recent Google Reviews" icon={<Star className="h-4 w-4" />} subtitle="Suggested replies drafted in the reviewer’s language" right={<span className="flex items-center gap-1.5 rounded-[4px] border border-line px-2 py-1 text-[12px]"><span className="font-semibold">4.9</span><Stars color="#D4AF37" className="h-3 w-3" /></span>}>
         <div className="space-y-3">
           {REVIEWS.map((r) => (
             <article key={r.name} className="rounded-xl border border-line bg-ink/50 p-4">
@@ -345,7 +347,7 @@ function Reviews() {
                 <span className="grid h-9 w-9 place-items-center rounded-full bg-card2 text-[12px] font-semibold">{r.name.split(' ').map((p) => p[0]).join('')}</span>
                 <div className="min-w-0 flex-1">
                   <div className="text-[13.5px] font-semibold">{r.name}</div>
-                  <div className="flex items-center gap-2 text-[11px] text-mute"><Stars n={r.stars} color="#FFFFFF" className="h-3 w-3" />{r.date}</div>
+                  <div className="flex items-center gap-2 text-[11px] text-mute"><Stars n={r.stars} color="#D4AF37" className="h-3 w-3" />{r.date}</div>
                 </div>
                 <span className="rounded-md border border-line px-1.5 py-0.5 text-[10px] font-semibold text-mute">{r.lang}</span>
                 <span className="rounded-[4px] border border-fg px-2 py-0.5 text-[10.5px] text-fg">via {sn(r.stand)}</span>
@@ -365,8 +367,8 @@ function Reviews() {
         <Card title="Alerts" icon={<Bell className="h-4 w-4" />} subtitle="Get pinged the moment a review lands">
           <div className="space-y-2">
             {[
-              { k: 'whatsapp' as const, t: 'WhatsApp Alerts', d: '+1 (305) 555-0199', icon: <MessageCircle className="h-4 w-4 text-fg" /> },
-              { k: 'email' as const, t: 'Email Alerts', d: 'owner@miamifadeco.com', icon: <Mail className="h-4 w-4 text-fg" /> },
+              { k: 'whatsapp' as const, t: 'WhatsApp Alerts', d: '+1 (305) 555-0199', icon: <MessageCircle className="h-4 w-4 text-[#25D366]" /> },
+              { k: 'email' as const, t: 'Email Alerts', d: 'owner@miamifadeco.com', icon: <Mail className="h-4 w-4 text-[#38BDF8]" /> },
             ].map((a) => (
               <div key={a.k} className="flex items-center gap-3 rounded-xl border border-line bg-ink/50 p-3">
                 <span className="grid h-8 w-8 place-items-center rounded-lg bg-card">{a.icon}</span>
@@ -374,7 +376,7 @@ function Reviews() {
                   <div className="text-[13px] font-medium">{a.t}</div>
                   <div className="truncate text-[11.5px] text-mute">{a.d}</div>
                 </div>
-                <Toggle checked={alerts[a.k]} label={a.t} onChange={(v) => dispatch({ type: 'alerts', patch: { [a.k]: v } })} />
+                <Toggle checked={alerts[a.k]} color={a.k === 'whatsapp' ? '#25D366' : '#38BDF8'} label={a.t} onChange={(v) => dispatch({ type: 'alerts', patch: { [a.k]: v } })} />
               </div>
             ))}
           </div>
@@ -383,7 +385,7 @@ function Reviews() {
         <Card title="WhatsApp New-Review Alert" icon={<MessageCircle className="h-4 w-4" />} subtitle={alerts.whatsapp ? 'Preview of what you’ll receive' : 'Off — turn on WhatsApp Alerts to receive'}>
           <div className={cn('rounded-xl bg-[#0B141A] p-3 transition-opacity', !alerts.whatsapp && 'opacity-35 grayscale')}>
             <div className="mb-2.5 flex items-center gap-2 border-b border-white/5 pb-2.5">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-gold text-[10px] font-bold text-ink">P</span>
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-[#25D366] text-[10px] font-bold text-ink">P</span>
               <div>
                 <div className="text-[12.5px] font-semibold">PNTR Alerts</div>
                 <div className="text-[10px] text-[#8696A0]">online</div>
@@ -408,20 +410,20 @@ function Reviews() {
             </div>
             <dl className="mt-3 grid grid-cols-2 gap-2.5">
               {[
-                ['Taps & scans', total.toLocaleString()],
-                ['New Google reviews', String(state.newReviews)],
-                ['Top stand', topStand.name.en],
-                ['Rating', '4.9 ★'],
-              ].map(([k, v]) => (
-                <div key={k} className="rounded-lg bg-card px-3 py-2">
+                ['Taps & scans', total.toLocaleString(), '#38BDF8'],
+                ['New Google reviews', String(state.newReviews), '#34D399'],
+                ['Top stand', topStand.name.en, '#D4AF37'],
+                ['Rating', '4.9 ★', '#EAB308'],
+              ].map(([k, v, col]) => (
+                <div key={k} className="rounded-lg border border-line px-3 py-2">
                   <dt className="text-[10.5px] text-mute">{k}</dt>
-                  <dd className="mt-0.5 truncate font-semibold">{v}</dd>
+                  <dd className="mt-0.5 truncate font-semibold" style={{ color: col }}>{v}</dd>
                 </div>
               ))}
             </dl>
-            <div className="mt-3 flex items-center justify-between rounded-[4px] border border-fg px-3 py-2.5">
+            <div className="mt-3 flex items-center justify-between rounded-[4px] border border-[#34D399]/60 px-3 py-2.5">
               <span className="text-[11.5px] text-mute">Est. value of new reviews</span>
-              <span className="f-kpi text-[16px]">≈ {value.toLocaleString()}</span>
+              <span className="f-kpi text-[16px] text-[#34D399]">≈ {value.toLocaleString()}</span>
             </div>
             <div className="mt-1.5 text-[10.5px] text-mute">{state.newReviews} reviews × $120 est. lifetime value per new client · Plan cost $29/mo</div>
           </div>
@@ -459,9 +461,9 @@ function Stands() {
                   <div className="text-[10.5px] text-mute">taps</div>
                 </div>
                 {s.status === 'active' ? (
-                  <span className="inline-flex items-center gap-1 rounded-[4px] border border-line px-2 py-0.5 text-[10.5px] font-medium text-fg"><span className="h-1.5 w-1.5 rounded-full bg-fg" />Active</span>
+                  <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#34D399]/50 px-2 py-0.5 text-[10.5px] font-medium text-[#34D399]"><span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" />Active</span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-[4px] border border-fg px-2 py-0.5 text-[10.5px] font-medium text-fg"><Package className="h-3 w-3" />Shipping</span>
+                  <span className="inline-flex items-center gap-1 rounded-[4px] border border-[#F59E0B]/60 px-2 py-0.5 text-[10.5px] font-medium text-[#F59E0B]"><Package className="h-3 w-3" />Shipping</span>
                 )}
               </div>
             )
@@ -474,7 +476,7 @@ function Stands() {
         <p className="mt-2 text-center text-[11px] text-mute">3D-printed by PNTR Studio in Miami · programmed & linked before it ships</p>
       </Card>
 
-      <Card title="Custom Domain" icon={<Globe className="h-4 w-4" />} subtitle="Your own link instead of pntr.link" right={<div className="flex gap-1.5"><span className="inline-flex items-center gap-1 rounded-[4px] border border-line px-2 py-0.5 text-[10.5px] font-medium text-fg"><CheckCircle2 className="h-3 w-3" />DNS Verified</span><span className="inline-flex items-center gap-1 rounded-[4px] border border-line px-2 py-0.5 text-[10.5px] font-medium text-fg"><ShieldCheck className="h-3 w-3" />Active · SSL</span></div>}>
+      <Card title="Custom Domain" icon={<Globe className="h-4 w-4" />} subtitle="Your own link instead of pntr.link" right={<div className="flex gap-1.5"><span className="inline-flex items-center gap-1 rounded-[4px] border border-[#34D399]/50 px-2 py-0.5 text-[10.5px] font-medium text-[#34D399]"><CheckCircle2 className="h-3 w-3" />DNS Verified</span><span className="inline-flex items-center gap-1 rounded-[4px] border border-[#34D399]/50 px-2 py-0.5 text-[10.5px] font-medium text-[#34D399]"><ShieldCheck className="h-3 w-3" />Active · SSL</span></div>}>
         <div className="rounded-xl border border-line bg-ink/50 p-3">
           <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-mute">Domain</div>
           <div className="mt-0.5 text-[16px] font-semibold">tap.miamifadeco.com</div>
@@ -487,16 +489,16 @@ function Stands() {
       </Card>
 
       <Card title="Subscription" icon={<CreditCard className="h-4 w-4" />} subtitle="Smart Stand Pro · billed monthly" right={<span className="t-ctl rounded-[4px] bg-fg px-2 py-0.5 text-ink">$29/mo</span>}>
-        <div className="relative overflow-hidden rounded-xl border border-fg p-4">
+        <div className="relative overflow-hidden rounded-xl border border-[#D4AF37] p-4">
           <div className="flex items-start gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[4px] bg-fg text-ink"><ShieldCheck className="h-5 w-5" /></span>
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[4px] bg-[#34D399] text-ink"><ShieldCheck className="h-5 w-5" /></span>
             <div>
-              <div className="f-head text-[14px]">No-Brick Guarantee</div>
+              <div className="f-head text-[14px] text-[#D4AF37]">No-Brick Guarantee</div>
               <p className="mt-1 text-[12.5px] leading-relaxed text-fg/80">If you ever cancel, every stand automatically redirects to your Google Reviews page, forever. Your stand never becomes a useless piece of plastic.</p>
             </div>
           </div>
           <div className="mt-3 flex items-center gap-2 rounded-lg bg-ink/60 px-3 py-2 font-mono text-[11.5px] text-mute">
-            <span>pntr.link/miami-fade</span><span className="text-fg">→</span><span className="truncate">g.page/r/miami-fade-co/review</span>
+            <span>pntr.link/miami-fade</span><span className="text-[#34D399]">→</span><span className="truncate">g.page/r/miami-fade-co/review</span>
           </div>
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2 text-[12px]">
@@ -512,7 +514,7 @@ function Stands() {
       <Modal open={open} onClose={() => setOpen(false)} title={order.placed ? 'Order placed' : 'Order another stand'}>
         {order.placed ? (
           <div className="flex flex-col items-center py-2 text-center">
-            <div className="grid h-14 w-14 place-items-center rounded-[4px] border border-fg"><Check className="h-7 w-7 text-fg" /></div>
+            <div className="grid h-14 w-14 place-items-center rounded-[4px] border border-[#34D399]"><Check className="h-7 w-7 text-[#34D399]" /></div>
             <p className="mt-3 text-[14px] font-medium">{order.qty} × Smart Stand ({order.finish}) · {(order.qty * 65).toLocaleString()}</p>
             <p className="mt-1 text-[12.5px] text-mute">Ships in 3–5 business days, pre-linked to your page. It’s already listed under Active Physical Stands.</p>
             <button type="button" onClick={() => setOpen(false)} className="btn-mono t-btn mt-5 w-full py-3">Done</button>

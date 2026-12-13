@@ -96,22 +96,22 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
         <div className="relative overflow-hidden px-5 pb-5 pt-4">
           <div className="hero-pattern absolute inset-0" />
           <div className="relative flex items-center justify-between gap-2">
-            <div className="flex min-w-0 items-center gap-1.5 rounded-full border border-line bg-white/[0.03] px-2.5 py-1 text-[11px] text-mute">
+            <div className="flex min-w-0 items-center gap-1.5 rounded-[4px] border border-line bg-white/[0.03] px-2.5 py-1 text-[11px] text-mute">
               <MapPin className="h-3 w-3 shrink-0" style={{ color: config.accent }} />
               <span className="truncate">
                 {t.youTapped} <span className="text-fg">{stand.name[lang]}</span>
               </span>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
-              {config.autoDetect && <span className="rounded-md border border-line px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-mute">{t.auto}</span>}
-              <div className="flex rounded-full border border-line bg-ink/80 p-0.5 text-[11px] font-semibold" role="group" aria-label="Language">
+              {config.autoDetect && <span className="t-ctl rounded-[4px] border border-line px-1.5 py-0.5 text-[9px] text-mute">{t.auto}</span>}
+              <div className="flex rounded-[4px] border border-line p-0.5 t-ctl" role="group" aria-label="Language">
                 {(['en', 'es'] as const).map((l) => (
                   <button
                     key={l}
                     type="button"
                     aria-pressed={lang === l}
                     onClick={() => dispatch({ type: 'sim', patch: { lang: l } })}
-                    className={cn('rounded-full px-2.5 py-0.5 transition-colors', lang === l ? 'text-ink' : 'text-mute hover:text-fg')}
+                    className={cn('rounded-[4px] px-2.5 py-0.5 transition-colors', lang === l ? 'text-ink' : 'text-mute hover:text-fg')}
                     style={lang === l ? { background: config.accent } : undefined}
                   >
                     {l.toUpperCase()}
@@ -122,19 +122,19 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
           </div>
 
           <div className="relative mt-5 flex flex-col items-center text-center">
-            <div className="relative grid h-[68px] w-[68px] place-items-center rounded-full border bg-ink" style={{ borderColor: config.accent }}>
-              <div className="absolute inset-[4px] rounded-full border border-white/10" />
+            <div className="relative grid h-[68px] w-[68px] place-items-center rounded-[4px] border bg-ink" style={{ borderColor: config.accent }}>
+              <div className="absolute inset-[4px] border border-white/10" />
               <span className="text-[19px] font-light tracking-[0.18em]">MF</span>
-              <Scissors className="absolute -bottom-2 h-4 w-4 rounded-full bg-ink p-0.5" style={{ color: config.accent }} />
+              <Scissors className="absolute -bottom-2 h-4 w-4 rounded-[4px] bg-ink p-0.5" style={{ color: config.accent }} />
             </div>
-            <h1 className="mt-4 text-[23px] font-semibold tracking-[0.16em]">MIAMI FADE CO.</h1>
+            <h1 className="f-head mt-4 text-[19px] tracking-[0.14em]">MIAMI FADE CO.</h1>
             <p className="mt-1 text-[12.5px] text-mute">{t.tagline}</p>
             <div className="mt-2.5 flex items-center gap-1.5 text-[12px]">
               <Stars color={config.accent} className="h-3.5 w-3.5" />
               <span className="font-semibold">4.9</span>
               <span className="text-mute">· {t.reviewsCount}</span>
             </div>
-            <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-300">
+            <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-[4px] bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-300">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               {t.openNow}
             </div>
@@ -147,11 +147,11 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
             style={{ borderColor: 'color-mix(in srgb, ' + config.accent + ' 40%, transparent)', background: 'color-mix(in srgb, ' + config.accent + ' 9%, transparent)' }}
             data-testid="spotlight-banner"
           >
-            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-full" style={{ background: 'color-mix(in srgb, ' + config.accent + ' 18%, transparent)', color: config.accent }}>
+            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-[4px]" style={{ background: 'color-mix(in srgb, ' + config.accent + ' 18%, transparent)', color: config.accent }}>
               {TOD_ICON[sim.tod]({ className: 'h-4 w-4' })}
             </div>
             <div className="min-w-0">
-              <div className="text-[12.5px] font-semibold">{t.greeting[sim.tod]}</div>
+              <div className="t-btn">{t.greeting[sim.tod]}</div>
               <div className="text-[12px] leading-snug text-mute">{t.spot[spotlight]}</div>
             </div>
           </div>
@@ -167,7 +167,7 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
                   type="button"
                   data-btn={id}
                   onClick={() => press(id)}
-                  className={cn('relative w-full rounded-2xl px-4 py-3.5 text-left text-ink transition-transform active:scale-[.985]', isSpot && 'spot-glow')}
+                  className={cn('relative w-full rounded-2xl px-4 py-3.5 text-left text-ink', isSpot && 'spot-glow')}
                   style={{ background: config.accent }}
                 >
                   {isSpot && <SpotBadge text={t.spotlight} dark />}
@@ -176,7 +176,7 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
                       <GoogleG className="h-5 w-5" />
                     </div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-[15px] font-semibold leading-tight">{label(id)}</div>
+                      <div className="t-btn leading-snug">{label(id)}</div>
                       <div className="mt-1 flex items-center gap-1.5 text-[11.5px] font-medium opacity-75">
                         <Stars color="#0B0B0D" className="h-3 w-3" />
                         {t.sub.review}
@@ -193,7 +193,7 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
                 type="button"
                 data-btn={id}
                 onClick={() => press(id)}
-                className={cn('relative w-full rounded-2xl border bg-card px-4 py-3 text-left transition-all hover:bg-card2 active:scale-[.985]', isSpot ? 'spot-glow border-transparent' : 'border-line')}
+                className={cn('relative w-full rounded-2xl border bg-card px-4 py-3 text-left transition-all hover:bg-card2', isSpot ? 'spot-glow border-line' : 'border-line')}
               >
                 {isSpot && <SpotBadge text={t.spotlight} />}
                 <div className="flex items-center gap-3">
@@ -201,7 +201,7 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
                     {ICONS[id]({ className: 'h-[18px] w-[18px]' })}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="truncate text-[14.5px] font-semibold leading-tight">{label(id)}</div>
+                    <div className="t-btn truncate leading-snug">{label(id)}</div>
                     <div className="mt-0.5 truncate text-[11.5px] text-mute">{t.sub[id]}</div>
                   </div>
                   <ChevronRight className="h-4 w-4 text-mute" />
@@ -229,8 +229,8 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
       </div>
 
       {toast && (
-        <div key={toast.id} className="animate-toast absolute inset-x-3 top-3 z-50 flex items-center gap-2 rounded-2xl border border-line bg-[#1b1b21]/95 px-3.5 py-2.5 text-[12.5px] shadow-2xl backdrop-blur" role="status" data-testid="phone-toast">
-          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full" style={{ background: config.accent }}>
+        <div key={toast.id} className="animate-toast absolute inset-x-3 top-3 z-50 flex items-center gap-2 rounded-2xl border border-line bg-ink px-3.5 py-2.5 text-[12.5px]" role="status" data-testid="phone-toast">
+          <span className="grid h-5 w-5 shrink-0 place-items-center rounded-[4px]" style={{ background: config.accent }}>
             <Check className="h-3 w-3 text-ink" strokeWidth={3} />
           </span>
           <span className="min-w-0 truncate">{toast.msg}</span>
@@ -247,11 +247,11 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
               <Stars color={config.accent} className="h-7 w-7" />
             </div>
             <p className="mt-3 text-[13px] leading-relaxed text-mute">{t.reviewBody}</p>
-            <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[11px] text-fg/90">
+            <span className="mt-3 inline-flex items-center gap-1.5 rounded-[4px] border border-line px-2.5 py-1 text-[11px] text-fg/90">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
               {t.reviewBadge}
             </span>
-            <button type="button" onClick={() => { setReviewOpened(true); flash(t.reviewDone) }} className="mt-4 w-full rounded-xl py-3 text-[14px] font-semibold text-ink hover:brightness-110" style={{ background: config.accent }}>
+            <button type="button" onClick={() => { setReviewOpened(true); flash(t.reviewDone) }} className="t-btn mt-4 w-full rounded-[4px] py-3 text-ink hover:brightness-110" style={{ background: config.accent }}>
               {reviewOpened ? t.reviewDone : t.reviewCta}
             </button>
             <div className="mt-2 truncate text-[10.5px] text-mute/70">
@@ -285,14 +285,14 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
             <CopyButton text={BIZ.zelle} label={t.copyZelle} copiedLabel={t.copied} variant="accent" className="mt-3 w-full" />
             <p className="mt-2 text-center text-[10.5px] text-mute">{t.scanBank}</p>
           </div>
-          <div className="mt-3.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-mute">{t.orPayWith}</div>
+          <div className="t-eyebrow-tight mt-3.5 text-mute">{t.orPayWith}</div>
           <div className="mt-2 grid grid-cols-3 gap-2">
             {[
               { name: 'Venmo', cls: 'bg-[#008CFF] text-white', mark: <span className="text-[15px] font-bold italic">V</span> },
               { name: 'Cash App', cls: 'bg-[#00D64F] text-ink', mark: <span className="text-[15px] font-bold">$</span> },
               { name: 'Apple Pay', cls: 'bg-white text-ink', mark: <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.8-1-2.8-4.2ZM13.9 5.4c.7-.8 1.2-2 1-3.2-1 0-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4Z" /></svg> },
             ].map((p) => (
-              <button key={p.name} type="button" onClick={() => flash(t.opening.replace('{app}', p.name))} className={cn('flex flex-col items-center gap-1 rounded-xl py-2.5 text-[11.5px] font-semibold transition-transform active:scale-95', p.cls)}>
+              <button key={p.name} type="button" onClick={() => flash(t.opening.replace('{app}', p.name))} className={cn('t-ctl flex flex-col items-center gap-1 rounded-[4px] py-2.5 text-[10px] active:scale-95', p.cls)}>
                 {p.mark}
                 {p.name}
               </button>
@@ -327,7 +327,7 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
         <Sheet title={t.fbTitle} onClose={close} closeLabel={t.close}>
           {fb.sent ? (
             <div className="flex flex-col items-center py-4 text-center">
-              <div className="grid h-12 w-12 place-items-center rounded-full bg-emerald-500/15">
+              <div className="grid h-12 w-12 place-items-center rounded-[4px] bg-emerald-500/15">
                 <Check className="h-6 w-6 text-emerald-400" />
               </div>
               <p className="mt-3 text-[13.5px] font-medium">{t.fbSent}</p>
@@ -350,7 +350,7 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
                 <span className="mb-1 block text-[11px] text-mute">{t.fbMsg}</span>
                 <textarea value={fb.msg} onChange={(e) => setFb({ ...fb, msg: e.target.value })} placeholder={t.fbMsgPh} rows={3} className="w-full resize-none rounded-xl border border-line bg-ink px-3 py-2.5 text-[13px] outline-none focus:border-[var(--accent)]" />
               </label>
-              <button type="submit" disabled={!fb.msg.trim()} className="flex w-full items-center justify-center gap-2 rounded-xl py-3 text-[14px] font-semibold text-ink transition-opacity disabled:opacity-40" style={{ background: config.accent }}>
+              <button type="submit" disabled={!fb.msg.trim()} className="t-btn flex w-full items-center justify-center gap-2 rounded-[4px] py-3 text-ink transition-opacity disabled:opacity-40" style={{ background: config.accent }}>
                 <Send className="h-4 w-4" />
                 {t.fbSend}
               </button>
@@ -364,7 +364,7 @@ export function CustomerHub({ preview = false }: { preview?: boolean }) {
 
 function SpotBadge({ text, dark = false }: { text: string; dark?: boolean }) {
   return (
-    <span className={cn('absolute -top-2 right-3 rounded-full px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.12em]', dark ? 'bg-ink text-fg' : 'text-ink')} style={dark ? undefined : { background: 'var(--accent)' }}>
+    <span className={cn('t-ctl absolute -top-2 right-3 rounded-[2px] px-2 py-0.5 text-[9px]', dark ? 'bg-ink text-fg' : 'text-ink')} style={dark ? undefined : { background: 'var(--accent)' }}>
       ★ {text}
     </span>
   )
@@ -373,11 +373,11 @@ function SpotBadge({ text, dark = false }: { text: string; dark?: boolean }) {
 function Sheet({ title, onClose, children, closeLabel }: { title: string; onClose: () => void; children: ReactNode; closeLabel: string }) {
   return (
     <div className="animate-fade absolute inset-0 z-40 flex items-end bg-black/65 backdrop-blur-[2px]" onClick={onClose}>
-      <div className="animate-sheet no-scrollbar max-h-[88%] w-full overflow-y-auto rounded-t-[28px] border-t border-line bg-card px-5 pb-6 pt-3" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={title}>
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-[#33333b]" />
+      <div className="animate-sheet no-scrollbar max-h-[88%] w-full overflow-y-auto border-t border-line bg-ink px-5 pb-6 pt-3" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={title}>
+        <div className="mx-auto mb-3 h-1 w-10 rounded-[4px] bg-[#33333b]" />
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h3 className="text-[16px] font-semibold leading-tight">{title}</h3>
-          <button type="button" aria-label={closeLabel} onClick={onClose} className="shrink-0 rounded-full border border-line p-1.5 text-mute hover:text-fg">
+          <h3 className="f-head text-[13.5px] leading-snug">{title}</h3>
+          <button type="button" aria-label={closeLabel} onClick={onClose} className="shrink-0 rounded-[4px] border border-line p-1.5 text-mute hover:text-fg">
             <X className="h-4 w-4" />
           </button>
         </div>

@@ -61,7 +61,7 @@ export function CopyButton({ text, label, copiedLabel = 'Copied!', className, va
         window.clearTimeout(timer.current)
         timer.current = window.setTimeout(() => setCopied(false), 1700)
       }}
-      className={cn('inline-flex items-center justify-center gap-2', variant === 'accent' ? 'rounded-xl font-semibold transition-all active:scale-[.98] ' + (small ? 'px-3 py-1.5 text-[12px]' : 'px-4 py-2.5 text-[13.5px]') : small ? 'px-3 py-1.5 !text-[10.5px]' : 'px-4 py-2.5', v[variant], copied && variant !== 'accent' && 'is-active', className)}
+      className={cn('inline-flex items-center justify-center gap-2', variant === 'accent' ? 't-btn rounded-[4px] transition-all ' + (small ? 'px-3 py-1.5' : 'px-4 py-3') : small ? 'px-3 py-1.5 !text-[10.5px]' : 'px-4 py-2.5', v[variant], copied && variant !== 'accent' && 'is-active', className)}
     >
       {copied ? <Check className={small ? 'h-3.5 w-3.5' : 'h-4 w-4'} /> : <Copy className={small ? 'h-3.5 w-3.5' : 'h-4 w-4'} />}
       {copied ? copiedLabel : label}

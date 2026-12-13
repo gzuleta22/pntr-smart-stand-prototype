@@ -63,8 +63,8 @@ function Shell() {
           <div className="flex items-center gap-2" data-testid="live-pill" title="Shared live state across both views">
             <div className="t-ctl flex items-center gap-1.5 rounded-[4px] border border-line px-2 py-2 sm:gap-2 sm:px-3">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping2 absolute inline-flex h-full w-full rounded-full bg-fg" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-fg" />
+                <span className="animate-ping2 absolute inline-flex h-full w-full rounded-full bg-[#34D399]" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]" />
               </span>
               <span className="hidden text-mute lg:inline">Live sync</span>
               <span className="font-semibold tabular-nums"><span key={total} className="animate-bump">{total.toLocaleString()}</span></span>
